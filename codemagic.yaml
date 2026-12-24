@@ -10,9 +10,10 @@ workflows:
       java: 17
 
     scripts:
-      - name: Check Build Environment
+      - name: Check Build Versions
         script: |
           flutter --version
+          dart --version
           java -version
           cd android
           ./gradlew --version
