@@ -1,6 +1,6 @@
 
-
 import 'package:flutter/material.dart';
+import 'mia_intro_screen.dart';
 
 void main() {
   runApp(const EmotionGameApp());
@@ -51,7 +51,9 @@ class _LoginScreenState extends State<LoginScreen> {
         selectedAge == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('قهرمان! اسمت رو بنویس و سنت رو انتخاب کن ⭐'),
+          content: Text(
+            'قهرمان! اسمت رو بنویس و سنت رو انتخاب کن ⭐',
+          ),
         ),
       );
       return;
@@ -60,7 +62,17 @@ class _LoginScreenState extends State<LoginScreen> {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) => const SituationScreen(),
+        builder: (_) => MiaIntroScreen(
+          childName: nameController.text.trim(),
+          onContinue: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => const SituationScreen(),
+              ),
+            );
+          },
+        ),
       ),
     );
   }
@@ -73,14 +85,12 @@ class _LoginScreenState extends State<LoginScreen> {
         body: Stack(
           fit: StackFit.expand,
           children: [
-            // تصویر در تمام صفحه
             Image.asset(
               'welcome_bg.png',
               fit: BoxFit.cover,
               alignment: Alignment.topCenter,
             ),
 
-            // تیرگی ملایم پایین برای خوانایی نوشته‌ها
             const DecoratedBox(
               decoration: BoxDecoration(
                 gradient: LinearGradient(
@@ -112,7 +122,6 @@ class _LoginScreenState extends State<LoginScreen> {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.end,
                           children: [
-                            // فضای خالی برای دیده‌شدن شخصیت‌ها
                             SizedBox(
                               height: constraints.maxHeight * 0.37,
                             ),
@@ -154,7 +163,6 @@ class _LoginScreenState extends State<LoginScreen> {
 
                             const SizedBox(height: 22),
 
-                            // نام کودک، بدون کادر پرسشنامه‌ای
                             const Align(
                               alignment: Alignment.centerRight,
                               child: Text(
@@ -232,7 +240,6 @@ class _LoginScreenState extends State<LoginScreen> {
 
                             const SizedBox(height: 12),
 
-                            // انتخاب سن با دکمه‌های بازی
                             Wrap(
                               alignment: WrapAlignment.center,
                               spacing: 10,
@@ -293,7 +300,6 @@ class _LoginScreenState extends State<LoginScreen> {
 
                             const SizedBox(height: 23),
 
-                            // دکمه برجسته شروع
                             SizedBox(
                               width: double.infinity,
                               height: 62,
@@ -385,6 +391,7 @@ class _SituationScreenState extends State<SituationScreen> {
                     color: purple,
                   ),
                 ),
+
                 const SizedBox(height: 20),
 
                 Container(
@@ -415,7 +422,10 @@ class _SituationScreenState extends State<SituationScreen> {
                         'داری بازی می‌کنی که یک کودک تو را هل می‌دهد. '
                         'حالا نوبت توست که تصمیم بگیری چه کار کنی.',
                         textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 17, height: 1.8),
+                        style: TextStyle(
+                          fontSize: 17,
+                          height: 1.8,
+                        ),
                       ),
                     ],
                   ),
@@ -473,7 +483,9 @@ class _SituationScreenState extends State<SituationScreen> {
                       ),
                     ),
                   ),
+
                   const SizedBox(height: 16),
+
                   ElevatedButton.icon(
                     onPressed: () {
                       setState(() {
