@@ -20,7 +20,7 @@ class EmotionGameApp extends StatelessWidget {
           seedColor: const Color(0xFF8C79C6),
         ),
       ),
-      home: const SituationScreen(),
+      home: const LoginScreen(),
     );
   }
 }
@@ -290,6 +290,238 @@ class _SituationScreenState extends State<SituationScreen> {
                   ),
                 ),
               ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class LoginScreen extends StatefulWidget {
+  const LoginScreen({super.key});
+
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> {
+  final TextEditingController nameController =
+      TextEditingController();
+
+  int? selectedAge;
+
+  @override
+  void dispose() {
+    nameController.dispose();
+    super.dispose();
+  }
+
+  void startAdventure() {
+    final name = nameController.text.trim();
+
+    if (name.isEmpty || selectedAge == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('اول اسمت رو بنویس و سنت رو انتخاب کن!'),
+        ),
+      );
+      return;
+    }
+
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => const SituationScreen(),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Directionality(
+      textDirection: TextDirection.rtl,
+      child: Scaffold(
+        body: Container(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Color(0xFF48128C),
+                Color(0xFF8129E8),
+                Color(0xFFFFD83D),
+              ],
+            ),
+          ),
+          child: SafeArea(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(18),
+              child: Column(
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(26),
+                    child: Image.asset(
+                      'file_0000000056ac91f59e950504d26e4a33.png',
+                      width: double.infinity,
+                      height: 260,
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+
+                  const SizedBox(height: 18),
+
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFFFF8E8),
+                      borderRadius: BorderRadius.circular(26),
+                    ),
+                    child: const Column(
+                      children: [
+                        Text(
+                          'سلام، خوش اومدی! 🤩',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 26,
+                            fontWeight: FontWeight.bold,
+                            color: Color(0xFF48128C),
+                          ),
+                        ),
+                        SizedBox(height: 12),
+                        Text(
+                          'اینجا قراره کلی چیز تازه کشف کنیم '
+                          'و با هم ماجراجویی کنیم!',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 17,
+                            height: 1.8,
+                          ),
+                        ),
+                        SizedBox(height: 8),
+                        Text(
+                          'آماده‌ای قهرمان؟ 🚀',
+                          style: TextStyle(
+                            fontSize: 21,
+                            fontWeight: FontWeight.bold,
+                            color: Color(0xFF8129E8),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  const SizedBox(height: 18),
+
+                  Container(
+                    padding: const EdgeInsets.all(18),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(24),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          '🧑 اسمت چیه؟',
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                            color: Color(0xFF48128C),
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+
+                        TextField(
+                          controller: nameController,
+                          maxLength: 25,
+                          decoration: InputDecoration(
+                            counterText: '',
+                            hintText: 'اسمت رو اینجا بنویس',
+                            filled: true,
+                            fillColor: const Color(0xFFF4EAFE),
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(16),
+                              borderSide: BorderSide.none,
+                            ),
+                          ),
+                        ),
+
+                        const SizedBox(height: 16),
+
+                        const Text(
+                          '🎂 چند سالته؟',
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                            color: Color(0xFF48128C),
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+
+                        DropdownButtonFormField<int>(
+                          value: selectedAge,
+                          decoration: InputDecoration(
+                            filled: true,
+                            fillColor: const Color(0xFFF4EAFE),
+                            hintText: 'سنت رو انتخاب کن',
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(16),
+                              borderSide: BorderSide.none,
+                            ),
+                          ),
+                          items: List.generate(
+                            6,
+                            (index) => DropdownMenuItem(
+                              value: index + 7,
+                              child: Text('${index + 7} سال'),
+                            ),
+                          ),
+                          onChanged: (value) {
+                            setState(() {
+                              selectedAge = value;
+                            });
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  const SizedBox(height: 20),
+
+                  SizedBox(
+                    width: double.infinity,
+                    height: 60,
+                    child: ElevatedButton(
+                      onPressed: startAdventure,
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFFFFD83D),
+                        foregroundColor: const Color(0xFF48128C),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                      ),
+                      child: const Text(
+                        'بزن بریم! 🚀',
+                        style: TextStyle(
+                          fontSize: 23,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(height: 18),
+                  const Text(
+                    '✨ ماجراجویی تو تازه شروع شده! ✨',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
