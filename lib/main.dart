@@ -305,69 +305,7 @@ class LoginScreen extends StatefulWidget {
   State<LoginScreen> createState() => _LoginScreenState();
 }
 
-class _LoginScreenState extends State<LoginScreen> {
-  final TextEditingController nameController =
-      TextEditingController();
 
-  int? selectedAge;
-
-  @override
-  void dispose() {
-    nameController.dispose();
-    super.dispose();
-  }
-
-  void startAdventure() {
-    final name = nameController.text.trim();
-
-    if (name.isEmpty || selectedAge == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('اول اسمت رو بنویس و سنت رو انتخاب کن!'),
-        ),
-      );
-      return;
-    }
-
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (_) => const SituationScreen(),
-      ),
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Directionality(
-      textDirection: TextDirection.rtl,
-      child: Scaffold(
-        body: Container(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [
-                Color(0xFF48128C),
-                Color(0xFF8129E8),
-                Color(0xFFFFD83D),
-              ],
-            ),
-          ),
-          child: SafeArea(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(18),
-              child: Column(
-                children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(26),
-                    child: Image.asset(
-                      'file_0000000056ac91f59e950504d26e4a33.png',
-                      width: double.infinity,
-                      height: 260,
-                      fit: BoxFit.cover,
-                    ),
-                  ),
 
                   const SizedBox(height: 18),
 
@@ -522,6 +460,305 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ],
               ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class LoginScreen extends StatefulWidget {
+  const LoginScreen({super.key});
+
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> {
+  final TextEditingController nameController =
+      TextEditingController();
+
+  int? selectedAge;
+
+  final Color purple = const Color(0xFF541B91);
+  final Color yellow = const Color(0xFFFFD43B);
+
+  @override
+  void dispose() {
+    nameController.dispose();
+    super.dispose();
+  }
+
+  void startAdventure() {
+    if (nameController.text.trim().isEmpty ||
+        selectedAge == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('قهرمان! اول اسمت و سنت رو انتخاب کن 😊'),
+        ),
+      );
+      return;
+    }
+
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => const SituationScreen(),
+      ),
+    );
+  }
+
+  Widget gameLabel(String text, IconData icon) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Icon(icon, color: yellow, size: 23),
+        const SizedBox(width: 8),
+        Text(
+          text,
+          style: const TextStyle(
+            color: Colors.white,
+            fontSize: 19,
+            fontWeight: FontWeight.w900,
+          ),
+        ),
+      ],
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Directionality(
+      textDirection: TextDirection.rtl,
+      child: Scaffold(
+        body: Container(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Color(0xFF35106E),
+                Color(0xFF6926B2),
+                Color(0xFF391064),
+              ],
+            ),
+          ),
+          child: SafeArea(
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                return SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 22),
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      minHeight: constraints.maxHeight - 30,
+                    ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        // تصویر قهرمان‌ها
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(28),
+                          child: SizedBox(
+                            width: double.infinity,
+                            height: 245,
+                            child: Image.asset(
+                              'file_0000000056ac91f59e950504d26e4a33.png',
+                              fit: BoxFit.cover,
+                              alignment: Alignment.topCenter,
+                            ),
+                          ),
+                        ),
+
+                        const SizedBox(height: 18),
+
+                        // عنوان بازی
+                        Text(
+                          'سلام قهرمان! ⭐',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 30,
+                            fontWeight: FontWeight.w900,
+                            color: yellow,
+                            shadows: const [
+                              Shadow(
+                                color: Colors.black38,
+                                blurRadius: 8,
+                                offset: Offset(0, 4),
+                              ),
+                            ],
+                          ),
+                        ),
+
+                        const SizedBox(height: 8),
+
+                        const Text(
+                          'آماده‌ای دنیای احساسات رو کشف کنیم؟',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 16,
+                            height: 1.7,
+                          ),
+                        ),
+
+                        const SizedBox(height: 22),
+
+                        // نام کودک
+                        gameLabel('اسم قهرمان چیه؟', Icons.person),
+
+                        const SizedBox(height: 10),
+
+                        TextField(
+                          controller: nameController,
+                          textAlign: TextAlign.center,
+                          maxLength: 25,
+                          style: TextStyle(
+                            color: purple,
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                          ),
+                          decoration: InputDecoration(
+                            counterText: '',
+                            hintText: 'اسم قشنگت رو بنویس...',
+                            hintStyle: TextStyle(
+                              color: purple.withOpacity(0.65),
+                              fontSize: 15,
+                            ),
+                            filled: true,
+                            fillColor: const Color(0xFFFFF1D2),
+                            contentPadding:
+                                const EdgeInsets.symmetric(
+                              horizontal: 18,
+                              vertical: 17,
+                            ),
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(24),
+                              borderSide: BorderSide(
+                                color: yellow,
+                                width: 3,
+                              ),
+                            ),
+                            focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(24),
+                              borderSide: const BorderSide(
+                                color: Colors.white,
+                                width: 3,
+                              ),
+                            ),
+                          ),
+                        ),
+
+                        const SizedBox(height: 22),
+
+                        // انتخاب سن با دکمه‌های بازی
+                        gameLabel('چند سالته؟', Icons.cake),
+
+                        const SizedBox(height: 14),
+
+                        Wrap(
+                          alignment: WrapAlignment.center,
+                          spacing: 9,
+                          runSpacing: 12,
+                          children: List.generate(6, (index) {
+                            final age = index + 7;
+                            final selected = selectedAge == age;
+
+                            return GestureDetector(
+                              onTap: () {
+                                setState(() {
+                                  selectedAge = age;
+                                });
+                              },
+                              child: AnimatedContainer(
+                                duration:
+                                    const Duration(milliseconds: 180),
+                                width: 48,
+                                height: 52,
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
+                                  color: selected
+                                      ? yellow
+                                      : const Color(0xFF8549CC),
+                                  borderRadius:
+                                      BorderRadius.circular(17),
+                                  border: Border.all(
+                                    color: selected
+                                        ? Colors.white
+                                        : const Color(0xFFB88BFF),
+                                    width: selected ? 3 : 1.5,
+                                  ),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: Colors.black.withOpacity(0.2),
+                                      blurRadius: selected ? 10 : 4,
+                                      offset: const Offset(0, 4),
+                                    ),
+                                  ],
+                                ),
+                                child: Text(
+                                  '$age',
+                                  style: TextStyle(
+                                    color: selected
+                                        ? purple
+                                        : Colors.white,
+                                    fontSize: 20,
+                                    fontWeight: FontWeight.w900,
+                                  ),
+                                ),
+                              ),
+                            );
+                          }),
+                        ),
+
+                        const SizedBox(height: 28),
+
+                        // دکمه شروع ماجراجویی
+                        SizedBox(
+                          width: double.infinity,
+                          height: 68,
+                          child: ElevatedButton.icon(
+                            onPressed: startAdventure,
+                            icon: const Icon(
+                              Icons.rocket_launch_rounded,
+                              size: 28,
+                            ),
+                            label: const Text(
+                              'بزن بریم!',
+                              style: TextStyle(
+                                fontSize: 23,
+                                fontWeight: FontWeight.w900,
+                              ),
+                            ),
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: yellow,
+                              foregroundColor: purple,
+                              elevation: 8,
+                              shadowColor: Colors.black45,
+                              shape: RoundedRectangleBorder(
+                                borderRadius:
+                                    BorderRadius.circular(28),
+                              ),
+                            ),
+                          ),
+                        ),
+
+                        const SizedBox(height: 18),
+
+                        const Text(
+                          '✨ ماجراجویی تو تازه شروع شده! ✨',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 14,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              },
             ),
           ),
         ),
