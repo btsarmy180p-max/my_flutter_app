@@ -14,4 +14,4 @@ dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - file_0000000056ac91f59e950504d26e4a33.png
+    - welcome_bg.png
